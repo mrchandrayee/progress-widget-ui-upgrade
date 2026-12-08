@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium interactive project progress widgets.">
+<title>Progress Widget UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>PROGRESS WIDGET<br>UI UPGRADE</h1><p>HTML | CSS</p></header>
+
+  <section class="example basic-example">
+    <h2>BASIC PROGRESS WIDGET UI</h2>
+    <article class="basic-card widget">
+      <div class="basic-heading"><h3>Project Progress</h3><button class="dots-btn" type="button" aria-label="Basic widget options">⋮</button></div>
+      <div class="basic-percent"><strong id="basicPercent">75%</strong><span>Complete</span></div>
+      <div class="basic-track"><div id="basicBar" class="basic-fill"></div></div>
+      <p id="basicTasks">3 of 4 tasks completed</p>
+      <div class="basic-menu menu" id="basicMenu"><button type="button" data-basic="reset">Reset progress</button><button type="button" data-basic="increase">Complete one task</button></div>
+    </article>
+  </section>
+
+  <section class="example premium-example">
+    <h2>PREMIUM PROGRESS WIDGET UI</h2>
+    <article class="premium-card widget">
+      <header class="premium-heading">
+        <div class="heading-icon">⌁</div>
+        <div class="heading-copy"><h3>Project Progress</h3><p>Tracking your progress <i></i></p></div>
+        <button class="premium-dots" type="button" aria-label="Premium widget options" aria-expanded="false">•••</button>
+        <div class="premium-menu menu" id="premiumMenu">
+          <button type="button" data-premium="add">Complete one task</button>
+          <button type="button" data-premium="reset">Reset progress</button>
+        </div>
+      </header>
+
+      <div class="overview">
+        <div class="circle-wrap">
+          <svg class="circle-chart" viewBox="0 0 120 120" role="img" aria-label="75 percent complete">
+            <defs><linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3477f2"/><stop offset="100%" stop-color="#c42cf0"/></linearGradient></defs>
+            <circle class="circle-track" cx="60" cy="60" r="51"/>
+            <circle class="circle-progress" id="circleProgress" cx="60" cy="60" r="51"/>
+          </svg>
+          <div class="circle-label"><strong id="premiumPercent">75%</strong><span>Complete</span></div>
+        </div>
+        <div class="overview-detail">
+          <div class="tasks-head">
+            <span class="check-box">✓</span>
+            <div><b id="premiumTaskCount">9 / 12</b> <span>Tasks Completed</span></div>
+            <span class="growth">↑ 18%</span>
+          </div>
+          <svg class="mini-chart" viewBox="0 0 360 76" preserveAspectRatio="none" aria-label="Project progress trend">
+            <defs><linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a58af5" stop-opacity=".28"/><stop offset="100%" stop-color="#a58af5" stop-opacity="0"/></linearGradient></defs>
+            <path class="trend-area" d="M0 57 C25 51 35 39 62 43 S104 28 128 35 S165 39 190 29 S225 34 250 21 S290 24 315 14 S344 18 360 8 L360 76 L0 76Z"/>
+            <path class="trend-line" d="M0 57 C25 51 35 39 62 43 S104 28 128 35 S165 39 190 29 S225 34 250 21 S290 24 315 14 S344 18 360 8"/>
+          </svg>
+          <div class="overview-foot"><span>◷ Updated today</span><b>+2 tasks this week</b></div>
+        </div>
+      </div>
+
+      <section class="weekly">
+        <div class="weekly-head">
+          <div class="weekly-icon">▥</div>
+          <div class="weekly-copy"><h3>Weekly Activity</h3><p>Your productivity this week</p></div>
+          <span class="active-pill">ϟ &nbsp;Active</span>
+        </div>
+        <div class="bar-chart" id="barChart" aria-label="Weekly activity chart">
+          <div class="bar-item"><span class="bar-number">4</span><div class="bar-track"><i style="--bar:42%"></i></div><span class="day">Mon</span></div>
+          <div class="bar-item"><span class="bar-number">7</span><div class="bar-track"><i style="--bar:70%"></i></div><span class="day">Tue</span></div>
+          <div class="bar-item"><span class="bar-number">5</span><div class="bar-track"><i style="--bar:48%"></i></div><span class="day">Wed</span></div>
+          <div class="bar-item selected"><span class="bar-number">9</span><div class="bar-track"><i style="--bar:88%"></i></div><span class="day">Thu</span></div>
+          <div class="bar-item"><span class="bar-number">6</span><div class="bar-track"><i style="--bar:60%"></i></div><span class="day">Fri</span></div>
+          <div class="bar-item"><span class="bar-number">8</span><div class="bar-track"><i style="--bar:56%"></i></div><span class="day">Sat</span></div>
+          <div class="bar-item"><span class="bar-number">3</span><div class="bar-track"><i style="--bar:8%"></i></div><span class="day">Sun</span></div>
+        </div>
+      </section>
+
+      <div class="summary-stats">
+        <div class="summary-box"><span class="summary-icon purple">▱</span><span><small>Total Tasks</small><b id="totalTasks">12</b></span></div>
+        <div class="summary-box"><span class="summary-icon green">✓</span><span><small>Tasks Done</small><b id="doneTasks">9</b></span></div>
+        <div class="summary-box"><span class="summary-icon orange">▣</span><span><small>Days Left</small><b>18</b></span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="controls" id="controls" hidden>
+    <div class="controls-heading"><div><small>PROJECT CONTROLS</small><h2>Update progress</h2></div><button id="closeControls" type="button" aria-label="Close controls">×</button></div>
+    <label for="doneSlider">Tasks completed <b><span id="sliderOutput">9</span> / 12</b></label>
+    <input id="doneSlider" type="range" min="0" max="12" value="9">
+    <div class="controls-actions"><button id="applyProgress" type="button">Apply changes</button><button id="resetProgress" type="button">Reset</button></div>
+  </section>
+
+  <section class="code-panels">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="premium-card"&gt;
+  &lt;header class="premium-heading"&gt;
+    &lt;div class="heading-icon"&gt;⌁&lt;/div&gt;
+    &lt;div class="heading-copy"&gt;
+      &lt;h3&gt;Project Progress&lt;/h3&gt;
+      &lt;p&gt;Tracking your progress&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class="overview"&gt;
+    &lt;div class="circle-wrap"&gt;
+      &lt;svg class="circle-chart"&gt;
+        &lt;circle class="circle-progress"&gt;&lt;/circle&gt;
+      &lt;/svg&gt;
+      &lt;strong&gt;75%&lt;/strong&gt;
+    &lt;/div&gt;
+    &lt;div class="overview-detail"&gt;
+      9 / 12 Tasks Completed
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.premium-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 10px 30px
+    rgba(40, 35, 80, .08);
+}
+.circle-progress {
+  fill: none;
+  stroke: url(#ringGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 320.44;
+  stroke-dashoffset: 80.11;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
